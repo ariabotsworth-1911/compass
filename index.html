@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compass — AI-Powered Sales Intelligence Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0A0A0A;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        /* Fixed Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 16px 40px;
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover {
+            color: #8B5CF6;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 200px 40px 120px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 8px 16px;
+            border-radius: 8px;
+            color: #8B5CF6;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #8B5CF6 0%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #A0A0A0;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #8B5CF6;
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background: #7C3AED;
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .social-proof {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            color: #A0A0A0;
+            font-size: 14px;
+        }
+
+        .stars {
+            display: flex;
+            gap: 4px;
+        }
+
+        .star {
+            color: #D4AF37;
+        }
+
+        .dashboard-preview {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #1A1A1A;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .preview-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.3);
+        }
+
+        .preview-dot:first-child {
+            background: #8B5CF6;
+        }
+
+        .preview-content {
+            background: #2A2A2A;
+            border-radius: 8px;
+            padding: 20px;
+            height: 300px;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+
+        .preview-card {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: left;
+        }
+
+        .preview-label {
+            font-size: 12px;
+            color: #A0A0A0;
+            margin-bottom: 8px;
+        }
+
+        .preview-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: #8B5CF6;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 120px 40px;
+            position: relative;
+            background: linear-gradient(180deg, rgba(139, 92, 246, 0.03) 0%, transparent 100%);
+        }
+
+        .section-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 80px;
+            letter-spacing: -1px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step {
+            text-align: center;
+            animation: pulse-in 1s ease-out;
+        }
+
+        @keyframes pulse-in {
+            0% {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .step:hover {
+            animation: pulse-hover 0.6s ease-out forwards;
+        }
+
+        @keyframes pulse-hover {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .step-number {
+            font-size: 64px;
+            font-weight: 700;
+            color: #8B5CF6;
+            margin-bottom: 16px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .step h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .step p {
+            color: #A0A0A0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .step-card {
+            background: rgba(26, 26, 26, 0.5);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 16px;
+            padding: 40px 24px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .step:hover .step-card {
+            background: rgba(139, 92, 246, 0.05);
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15);
+        }
+
+        /* Gallery */
+        .gallery {
+            padding: 120px 40px;
+            background: transparent;
+        }
+
+        .gallery-header {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 60px;
+        }
+
+        .pill {
+            padding: 8px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: transparent;
+            color: #FFFFFF;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .pill.active,
+        .pill:hover {
+            background: #8B5CF6;
+            border-color: #8B5CF6;
+            color: #FFFFFF;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-card {
+            background: #1A1A1A;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 16px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-card:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #8B5CF6;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .gallery-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .gallery-card p {
+            color: #A0A0A0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Social Proof & Testimonial */
+        .testimonials {
+            padding: 120px 40px;
+            background: linear-gradient(180deg, transparent 0%, rgba(139, 92, 246, 0.03) 100%);
+        }
+
+        .logo-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .logo-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: #8B5CF6;
+        }
+
+        .quote-box {
+            max-width: 700px;
+            margin: 0 auto 80px;
+            text-align: center;
+            padding: 40px;
+            background: #1A1A1A;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 16px;
+        }
+
+        .quote-text {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #FFFFFF;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .quote-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .author-name {
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        .author-title {
+            color: #A0A0A0;
+            font-size: 14px;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 120px 40px;
+            background: transparent;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .pricing-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .pricing-header p {
+            color: #A0A0A0;
+            font-size: 16px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: #1A1A1A;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 16px;
+            padding: 40px;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .pricing-card.featured {
+            border-color: #D4AF37;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(212, 175, 55, 0.05));
+            transform: scale(1.05);
+        }
+
+        .badge-recommended {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #D4AF37;
+            color: #0A0A0A;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .price {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #FFFFFF;
+        }
+
+        .price-period {
+            color: #A0A0A0;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        .plan-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 32px;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .features li {
+            padding: 12px 0;
+            color: #A0A0A0;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+        }
+
+        .features li::before {
+            content: '✓';
+            color: #8B5CF6;
+            margin-right: 12px;
+            font-weight: 700;
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-card .btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            padding: 120px 40px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+        }
+
+        @keyframes aurora {
+            0%, 100% {
+                background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            }
+            50% {
+                background: linear-gradient(-45deg, rgba(139, 92, 246, 0.15) 0%, rgba(212, 175, 55, 0.08) 100%);
+            }
+        }
+
+        .final-cta {
+            animation: aurora 8s ease-in-out infinite;
+        }
+
+        .cta-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cta-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .cta-content p {
+            font-size: 18px;
+            color: #A0A0A0;
+            margin-bottom: 40px;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .email-form input {
+            flex: 1;
+            padding: 14px 20px;
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 8px;
+            color: #FFFFFF;
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .email-form input::placeholder {
+            color: #A0A0A0;
+        }
+
+        .email-form input:focus {
+            outline: none;
+            background: rgba(26, 26, 26, 0.95);
+            border-color: #8B5CF6;
+        }
+
+        /* Footer */
+        footer {
+            background: #000000;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 60px 40px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #A0A0A0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .footer-column ul li a:hover {
+            color: #8B5CF6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copyright {
+            color: #A0A0A0;
+            font-size: 13px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 24px;
+        }
+
+        .social-icons a {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #A0A0A0;
+            transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .social-icons a:hover {
+            color: #8B5CF6;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Compass</div>
+        <ul class="nav-links">
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="eyebrow">AI-Powered Sales Intelligence</div>
+        <h1>Identify High-Value Accounts<br>Score Buyers. Win Deals Faster.</h1>
+        <p>Modern sales intelligence platform that combines account scoring, buyer intelligence, and engagement orchestration.</p>
+        
+        <div class="social-proof">
+            <div class="stars">
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+            </div>
+            <span>Trusted by 500+ B2B sales teams</span>
+        </div>
+
+        <div class="cta-buttons">
+            <button class="btn btn-primary">Start Free Trial</button>
+            <button class="btn btn-secondary">View Demo</button>
+        </div>
+
+        <div class="dashboard-preview">
+            <div class="preview-header">
+                <div class="preview-dot"></div>
+                <div class="preview-dot"></div>
+                <div class="preview-dot"></div>
+            </div>
+            <div class="preview-content">
+                <div class="preview-card">
+                    <div class="preview-label">Accounts Scored</div>
+                    <div class="preview-value">12,847</div>
+                </div>
+                <div class="preview-card">
+                    <div class="preview-label">Conversion Rate</div>
+                    <div class="preview-value">34%</div>
+                </div>
+                <div class="preview-card">
+                    <div class="preview-label">Avg Deal Value</div>
+                    <div class="preview-value">$185k</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how">
+        <h2 class="section-headline">Three Steps to Sales Success</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Identify</h3>
+                    <p>Smart account discovery with AI analysis. Uncover the best-fit prospects in your market.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Score</h3>
+                    <p>Buyer intelligence and intent signals. Know exactly when accounts are ready to buy.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Win</h3>
+                    <p>Orchestrated engagement workflows. Execute precision campaigns that close deals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery / Features -->
+    <section class="gallery" id="features">
+        <div class="gallery-header">
+            <h2 class="section-headline">Capabilities That Drive Results</h2>
+            <div class="filter-pills">
+                <button class="pill active">All</button>
+                <button class="pill">Intelligence</button>
+                <button class="pill">Automation</button>
+                <button class="pill">Analytics</button>
+            </div>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <span class="card-tag">Intelligence</span>
+                <h3>Account Intelligence</h3>
+                <p>Deep firmographic and technographic data. Understand company structure, tech stack, and buying signals in real-time.</p>
+            </div>
+            <div class="gallery-card">
+                <span class="card-tag">Automation</span>
+                <h3>Engagement Workflows</h3>
+                <p>AI-powered outreach sequences triggered by buyer intent. Multi-channel orchestration across email, LinkedIn, and calls.</p>
+            </div>
+            <div class="gallery-card">
+                <span class="card-tag">Intelligence</span>
+                <h3>Buyer Scoring</h3>
+                <p>Proprietary models that predict buying probability. Know who's most likely to engage before you reach out.</p>
+            </div>
+            <div class="gallery-card">
+                <span class="card-tag">Analytics</span>
+                <h3>Pipeline Analytics</h3>
+                <p>Real-time visibility into deal progression. Forecast revenue with confidence and identify bottlenecks early.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="logo-row">
+            <div class="logo-circle">TF</div>
+            <div class="logo-circle">SC</div>
+            <div class="logo-circle">MV</div>
+            <div class="logo-circle">OC</div>
+            <div class="logo-circle">PR</div>
+            <div class="logo-circle">NB</div>
+        </div>
+        <div class="quote-box">
+            <div class="quote-text">"We found 40% more qualified leads and reduced our sales cycle by 3 weeks. Best investment in our sales stack."</div>
+            <div class="quote-author">
+                <div>
+                    <div class="author-name">Sarah Chen</div>
+                    <div class="author-title">VP Sales @ TechFlow</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="pricing-header">
+            <h2>Plans That Scale With You</h2>
+            <p>Choose the right plan for your sales organization</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3 class="plan-name">Starter</h3>
+                <div class="price">$99<span style="font-size: 20px; color: #A0A0A0;">/mo</span></div>
+                <div class="price-period">Billed annually</div>
+                <ul class="features">
+                    <li>Up to 5 users</li>
+                    <li>500 account scores/month</li>
+                    <li>Basic intent signals</li>
+                    <li>Email support</li>
+                    <li>Standard integrations</li>
+                    <li>30-day data retention</li>
+                </ul>
+                <button class="btn btn-primary">Start Free</button>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="badge-recommended">Recommended</div>
+                <h3 class="plan-name">Professional</h3>
+                <div class="price">$299<span style="font-size: 20px; color: #A0A0A0;">/mo</span></div>
+                <div class="price-period">Billed annually</div>
+                <ul class="features">
+                    <li>Up to 25 users</li>
+                    <li>5,000 account scores/month</li>
+                    <li>Advanced intent signals</li>
+                    <li>Priority support</li>
+                    <li>API access</li>
+                    <li>90-day data retention</li>
+                </ul>
+                <button class="btn btn-primary">Start Free</button>
+            </div>
+
+            <div class="pricing-card">
+                <h3 class="plan-name">Enterprise</h3>
+                <div class="price">Custom</div>
+                <div class="price-period">Billed annually</div>
+                <ul class="features">
+                    <li>Unlimited users</li>
+                    <li>Unlimited account scores</li>
+                    <li>Premium intent signals</li>
+                    <li>24/7 dedicated support</li>
+                    <li>Custom integrations</li>
+                    <li>Unlimited data retention</li>
+                </ul>
+                <button class="btn btn-secondary">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="contact">
+        <div class="cta-content">
+            <h2>Ready to Transform Your Sales?</h2>
+            <p>Join sales teams that close deals faster with Compass intelligence.</p>
+            <div class="email-form">
+                <input type="email" placeholder="Enter your email">
+                <button class="btn btn-primary">Get Started Free</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">Integrations</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API</a></li>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Community</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Status</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="copyright">© 2026 Compass. All rights reserved.</div>
+            <div class="social-icons">
+                <a href="#" title="LinkedIn">in</a>
+                <a href="#" title="Twitter">𝕏</a>
+                <a href="#" title="GitHub">⚡</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
